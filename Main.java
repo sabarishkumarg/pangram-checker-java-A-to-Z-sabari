@@ -1,21 +1,28 @@
 import java.util.*;
 
-class Main {
+public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
         String s = sc.nextLine();
-        int flag = 0;
+
+        long lower = 0;
+        long upper = 0;
 
         for (int i = 0; i < s.length(); i++) {
             char ch = s.charAt(i);
 
-            if (ch >= 'A' && ch <= 'Z') {
-                flag |= (1 << (ch - 'A'));
+            if (ch >= 'a' && ch <= 'z') {
+                lower |= (1L << (ch - 'a'));
+            }
+            else if (ch >= 'A' && ch <= 'Z') {
+                upper |= (1L << (ch - 'A'));
             }
         }
 
-        if (flag == ((1 << 26) - 1)) {
+        long allLetters = (1L << 26) - 1;
+
+        if (lower == allLetters && upper == allLetters) {
             System.out.println("YES");
         } else {
             System.out.println("NO");
